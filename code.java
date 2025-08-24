@@ -1,0 +1,28 @@
+//1493. Longest Subarray of 1's After Deleting One Element in java...
+
+
+class Solution {
+    public int longestSubarray(int[] nums) {
+        int left = 0;
+        int zero = 0;
+        int maxlen = 0;
+        for(int right =0; right<nums.length; right++){
+          if(nums[right]==0){
+            zero++;
+          }
+          while(zero>1){
+            if(nums[left]==0){
+                zero--;
+            }
+            left++;
+          }
+
+          maxlen = Math.max(maxlen,right-left);
+
+        }
+        return maxlen;
+    }
+}
+
+//Time Complexity: O(n)
+//Space Complexity: O(1)
